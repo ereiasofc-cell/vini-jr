@@ -1,0 +1,222 @@
+EFEITOS APLICADOS NO SITE
+
+Arquivo analisado: index.html
+Observacao: dist/index.html possui a versao gerada/buildada com os mesmos efeitos, mudando principalmente os caminhos dos assets.
+
+1. Tela de introducao com video
+Onde foi aplicado: #intro-screen, .intro-screen, #intro-video, .intro-video
+Arquivo: index.html, linhas 71-92 e 280-283
+Para que serve: mostra um video em tela cheia antes do conteudo principal.
+Como funciona: a tela fica fixa sobre todo o site com position fixed, inset 0 e z-index alto. O video ocupa toda a tela com object-fit cover.
+
+2. Fade out da tela de introducao
+Onde foi aplicado: .intro-screen.is-hidden
+Arquivo: index.html, linhas 79-86 e 424-429
+Para que serve: remove suavemente a tela inicial depois que o video termina ou depois de 6 segundos.
+Como funciona: adiciona opacity 0, visibility hidden e pointer-events none.
+Transicao: opacity 900ms ease e visibility 900ms ease.
+
+3. Video de fundo em loop
+Onde foi aplicado: .video-container
+Arquivo: index.html, linhas 286-290
+Para que serve: cria movimento constante no fundo da primeira tela.
+Como funciona: video absoluto cobrindo toda a tela, com autoplay, loop, muted e playsinline.
+
+4. Scroll cinematico com GSAP ScrollTrigger
+Onde foi aplicado: #scroll-container
+Arquivo: index.html, linhas 421-441
+Para que serve: transforma o scroll em uma sequencia de animacoes.
+Como funciona: o container fica fixo na tela com pin true enquanto a timeline avanca conforme o scroll.
+Configuracoes: start top top, end +=700%, scrub 1 e pin true.
+
+5. Fade out do video de fundo
+Onde foi aplicado: .video-container
+Arquivo: index.html, linha 443
+Para que serve: remove o video de fundo no inicio da sequencia animada.
+Como funciona: GSAP anima opacity para 0.
+
+6. Saida lateral dos textos da primeira tela
+Onde foi aplicado: .left-column e .right-column
+Arquivo: index.html, linhas 444-445
+Para que serve: limpa a composicao inicial para iniciar a transicao.
+Como funciona: a esquerda sai com x -50 e a direita com x 50, ambas com opacity 0.
+
+7. Centralizacao animada do titulo
+Onde foi aplicado: .background-text-container
+Arquivo: index.html, linha 446
+Para que serve: move o titulo VINICIUS JR para o centro antes do zoom.
+Como funciona: anima top para 50% e yPercent para -50.
+Easing: power2.inOut.
+
+8. Fade out da imagem principal
+Onde foi aplicado: .character-img
+Arquivo: index.html, linha 448
+Para que serve: remove o personagem principal antes da transicao tipografica.
+Como funciona: anima opacity para 0.
+
+9. Fade out de partes do titulo
+Onde foi aplicado: .text-yellow, .text-blue
+Arquivo: index.html, linha 449
+Para que serve: deixa apenas a parte verde do titulo visivel.
+Como funciona: anima opacity para 0.
+Observacao: .text-blue aparece no seletor, mas nao esta aplicada no HTML atual.
+
+10. Zoom extremo na palavra verde
+Onde foi aplicado: .text-green
+Arquivo: index.html, linha 451
+Para que serve: cria uma transicao forte usando a palavra verde como elemento principal.
+Como funciona: aumenta a escala para scale 100 com transformOrigin center center.
+Easing: power2.in.
+
+11. Fade out do container do titulo
+Onde foi aplicado: .background-text-container
+Arquivo: index.html, linha 452
+Para que serve: remove o titulo ampliado antes da proxima secao.
+Como funciona: anima opacity para 0.
+
+12. Entrada da secao de biografia
+Onde foi aplicado: .section-3
+Arquivo: index.html, linha 453
+Para que serve: revela a secao VINI JR?.
+Como funciona: usa autoAlpha 1, controlando opacity e visibility ao mesmo tempo.
+
+13. Saida do texto da biografia
+Onde foi aplicado: .section-3-left
+Arquivo: index.html, linha 455
+Para que serve: remove o bloco de texto da biografia.
+Como funciona: anima opacity para 0 e x para -50.
+
+14. Movimento e reducao da imagem de biografia
+Onde foi aplicado: .bio-image-container
+Arquivo: index.html, linha 456
+Para que serve: desloca e reduz a imagem antes da virada 3D.
+Como funciona: anima x para -25vw e scale para 0.5.
+Easing: power2.inOut.
+
+15. Flip 3D da imagem de biografia
+Onde foi aplicado: .bio-image-container, .bio-inner, .perspective-1000, .preserve-3d, .backface-hidden
+Arquivo: index.html, linhas 55-57, 329-335 e 457
+Para que serve: cria uma virada 3D da imagem, mostrando o verso colorido.
+Como funciona: usa perspective, transform-style preserve-3d, backface-visibility hidden e rotationY 180.
+
+16. Zoom da imagem de biografia
+Onde foi aplicado: .bio-image-container
+Arquivo: index.html, linha 458
+Para que serve: amplia a imagem para preencher a tela e conduzir para a proxima secao.
+Como funciona: anima scale para 8.
+Easing: power2.in.
+
+17. Entrada da secao de linha do tempo
+Onde foi aplicado: .section-4
+Arquivo: index.html, linha 459
+Para que serve: exibe a secao AONDE JOGOU?.
+Como funciona: usa autoAlpha 1 para revelar uma secao inicialmente invisivel.
+
+18. Fade out do painel direito da linha do tempo
+Onde foi aplicado: .section-4-right
+Arquivo: index.html, linha 461
+Para que serve: remove o painel textual para destacar a imagem.
+Como funciona: anima opacity para 0.
+
+19. Expansao horizontal da imagem
+Onde foi aplicado: .section-4-left
+Arquivo: index.html, linha 462
+Para que serve: faz a imagem ocupar toda a largura da tela.
+Como funciona: anima width para 100%.
+Easing: power2.inOut.
+
+20. Entrada do texto final grande
+Onde foi aplicado: .section-5-text
+Arquivo: index.html, linhas 398-399 e 464
+Para que serve: mostra o titulo final VINICIUS JR.
+Como funciona: usa autoAlpha 1.
+
+21. Entrada do fundo azul final
+Onde foi aplicado: .section-6-bg
+Arquivo: index.html, linhas 402 e 466
+Para que serve: altera o fundo final para azul.
+Como funciona: revela a camada com autoAlpha 1.
+
+22. Entrada do personagem no rodape
+Onde foi aplicado: .footer-character
+Arquivo: index.html, linhas 404-406 e 467
+Para que serve: traz o personagem de baixo para cima na tela final.
+Como funciona: comeca com translate-y-full e opacity 0, depois anima para y 0% e opacity 1.
+Easing: power3.out.
+
+23. Entrada do rodape
+Onde foi aplicado: .footer-content
+Arquivo: index.html, linhas 408-418 e 468
+Para que serve: revela o rodape com texto e links sociais.
+Como funciona: usa autoAlpha 1.
+
+24. Flutuacao no hover das imagens laterais
+Onde foi aplicado: .float-hover:hover
+Arquivo: index.html, linhas 46-53 e 312-316
+Para que serve: adiciona movimento vertical ao passar o mouse sobre os cards.
+Como funciona: usa keyframes float, alternando translateY 0 e translateY -10px.
+Configuracao: animation float 3s ease-in-out infinite.
+
+25. Zoom no hover das imagens laterais
+Onde foi aplicado: imagens dentro da .right-column
+Arquivo: index.html, linhas 313 e 316
+Para que serve: aproxima a imagem no hover.
+Como funciona: usa hover:scale-110, transition-transform e duration-500 do Tailwind.
+
+26. Zoom no hover dos icones sociais
+Onde foi aplicado: links do Instagram, Twitter e YouTube no footer
+Arquivo: index.html, linhas 414-416
+Para que serve: destaca os icones sociais no hover.
+Como funciona: usa hover:scale-125 e transition-transform.
+
+27. Transicoes genericas do Tailwind
+Onde foi aplicado: cards laterais, imagens e links com hover
+Arquivo: index.html, linhas 312-316 e 414-416
+Para que serve: suaviza mudancas de escala e transformacao.
+Como funciona: usa transition-all e transition-transform.
+
+28. Blur de fundo no card mobile
+Onde foi aplicado: .left-column em telas ate 768px
+Arquivo: index.html, linhas 132-145
+Para que serve: melhora a leitura do texto no mobile.
+Como funciona: usa background rgba e backdrop-filter blur(10px).
+
+29. Responsividade com reposicionamentos visuais
+Onde foi aplicado: media queries max-width 768px e max-width 420px
+Arquivo: index.html, linhas 94-276
+Para que serve: adapta posicoes, tamanhos e layout para telas menores.
+Como funciona: altera altura dos personagens, posicao do titulo, tamanho de imagens, direcao das secoes e composicao do footer.
+
+30. Controle de visibilidade inicial das secoes
+Onde foi aplicado: .section-3, .section-4, .section-5-text, .section-6-bg e .footer-content
+Arquivo: index.html, linhas 321, 339, 398, 402 e 408
+Para que serve: prepara os elementos para entrarem no momento certo da timeline.
+Como funciona: usa invisible opacity-0 no HTML e autoAlpha 1 no GSAP.
+
+31. Pausas na timeline
+Onde foi aplicado: timeline do GSAP
+Arquivo: index.html, linhas 447, 450, 454, 460, 463 e 465
+Para que serve: cria respiro entre as animacoes durante o scroll.
+Como funciona: usa timeline.to({}, { duration: ... }) para consumir tempo na timeline.
+
+BIBLIOTECAS E TECNOLOGIAS USADAS
+
+GSAP: biblioteca principal das animacoes complexas.
+ScrollTrigger: plugin do GSAP que conecta a timeline ao scroll.
+Tailwind CSS: usado para transicoes, hover, escala, opacidade, posicionamento e responsividade.
+CSS puro: usado para keyframes, transition, backdrop-filter, perspective, transform-style e backface-visibility.
+HTML video: usado na introducao e no video de fundo em loop.
+
+RESUMO DO FLUXO
+
+1. O site abre com video de introducao.
+2. A introducao desaparece com fade out.
+3. A tela principal mostra video de fundo, titulo, personagem e cards laterais.
+4. O scroll prende o container e controla uma timeline GSAP.
+5. Video e elementos laterais somem.
+6. O titulo centraliza, parte dele some e a palavra verde da zoom.
+7. A biografia aparece.
+8. A imagem da biografia move, reduz, vira em 3D e amplia.
+9. A linha do tempo aparece.
+10. O painel textual some e a imagem expande.
+11. O titulo final, fundo azul, personagem e rodape aparecem.
